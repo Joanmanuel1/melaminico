@@ -123,7 +123,6 @@
   margin: 0 auto;
 }
 .melh.melh .melh-hero__martillo { width: clamp(64px, 18vw, 110px); aspect-ratio: 120 / 140; color: #000; transform: rotate(40deg); }
-.melh.melh .melh-hero__logo { width: clamp(120px, 34vw, 190px); height: auto; margin-top: .5rem; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .5)); }
 .melh.melh .melh-hero__body {
   flex: 1;
   display: flex;
@@ -137,45 +136,32 @@
   margin: 0 auto;
   padding: 1rem 0 1.75rem;
 }
-.melh.melh .melh-hero__firma {
-  align-self: flex-start;
-  font-family: var(--melh-f-titulo);
-  font-size: clamp(.875rem, 3vw, 1rem);
-  color: var(--melh-blanco);
-  text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
-  line-height: 1;
-}
-.melh.melh .melh-hero__firma span { color: var(--melh-naranja); }
-.melh.melh .melh-hero__marca {
+.melh.melh .melh-hero__titulo {
+  max-width: 16ch;
   font-family: var(--melh-f-titulo);
   font-weight: 400;
-  font-size: clamp(2.4rem, 13.4vw, 9rem);
-  line-height: .9;
-  letter-spacing: -.045em;
-  color: var(--melh-naranja);
-  margin-top: -.9rem;
-  text-shadow: 0 6px 30px rgba(0, 0, 0, .25);
+  font-size: clamp(2rem, 9.4vw, 4.6rem);
+  line-height: .98;
+  letter-spacing: -.035em;
+  color: var(--melh-blanco);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .35);
+  text-wrap: balance;
 }
+.melh.melh .melh-hero__titulo span { color: var(--melh-naranja); }
 .melh.melh .melh-hero__curso {
   font-family: var(--melh-f-titulo);
-  font-size: clamp(1.9rem, 8.6vw, 4rem);
-  letter-spacing: -.03em;
-  line-height: 1;
-  text-shadow: 0 3px 18px rgba(0, 0, 0, .4);
-  margin-top: 1rem;
-}
-.melh.melh .melh-hero__lema {
-  max-width: 27ch;
-  font-size: clamp(1.15rem, 4.8vw, 1.9rem);
-  line-height: 1.12;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, .5);
-}
-.melh.melh .melh-hero__lema em { display: block; font-style: normal; color: var(--melh-naranja-claro); }
-.melh.melh .melh-hero__sub {
-  font-family: var(--melh-f-titulo);
-  font-size: clamp(.95rem, 3.8vw, 1.3rem);
-  letter-spacing: .01em;
+  font-size: clamp(.95rem, 4vw, 1.4rem);
+  letter-spacing: -.01em;
+  line-height: 1.15;
+  color: var(--melh-naranja-claro);
   text-shadow: 0 2px 12px rgba(0, 0, 0, .5);
+}
+.melh.melh .melh-hero__curso span { white-space: nowrap; }
+.melh.melh .melh-hero__lema {
+  max-width: 44ch;
+  font-size: clamp(1rem, 4.2vw, 1.3rem);
+  line-height: 1.3;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .55);
 }
 .melh.melh .melh-hero__body .melh-btn-pill { margin-top: 1rem; }
 .melh.melh .melh-franja {
@@ -225,29 +211,24 @@
 @media (min-width: 960px) {
 .melh.melh .melh-hero__body {
     display: grid;
-    grid-template-columns: 1.15fr .85fr;
-    grid-template-areas: "firma visual" "marca visual" "curso visual" "lema visual" "sub visual" "btn visual";
+    grid-template-columns: 1.45fr .55fr;
+    grid-template-areas: "titulo visual" "curso visual" "lema visual" "btn visual";
     align-content: center;
     text-align: left;
     justify-items: start;
     column-gap: 4rem;
-    row-gap: 1rem;
+    row-gap: 1.1rem;
   }
-.melh.melh .melh-hero__firma { grid-area: firma; align-self: end; }
-.melh.melh .melh-hero__marca { grid-area: marca; margin-top: 0; font-size: min(6.1vw, 5.6rem); white-space: nowrap; }
-.melh.melh .melh-hero__curso { grid-area: curso; font-size: clamp(2.4rem, 4.4vw, 4rem); margin-top: .5rem; white-space: nowrap; }
-.melh.melh .melh-hero__lema { grid-area: lema; max-width: none; font-size: 1.7rem; }
-.melh.melh .melh-hero__sub { grid-area: sub; }
+.melh.melh .melh-hero__titulo { grid-area: titulo; font-size: min(4.4vw, 4rem); max-width: none; }
+.melh.melh .melh-hero__curso { grid-area: curso; }
+.melh.melh .melh-hero__lema { grid-area: lema; font-size: 1.35rem; max-width: 38rem; }
 .melh.melh .melh-hero__body .melh-btn-pill { grid-area: btn; }
 .melh.melh .melh-hero__body > * { min-width: 0; }
 .melh.melh .melh-franja { flex-direction: row; align-items: center; justify-content: center; gap: 0; padding-left: max(var(--melh-pad), calc((100vw - 1320px) / 2)); padding-right: max(var(--melh-pad), calc((100vw - 1320px) / 2)); }
 .melh.melh .melh-franja__titulo { flex: 1 1 0; text-align: left; padding-right: 2rem; font-size: 1.6rem; }
 .melh.melh .melh-franja__lista { flex: 1 1 0; padding-left: 2rem; border-left: 1px solid rgba(255, 255, 255, .25); font-size: .95rem; }
 .melh.melh .melh-hero--solo .melh-hero__body { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.1rem; }
-.melh.melh .melh-hero--solo .melh-hero__firma { align-self: center; }
-.melh.melh .melh-hero--solo .melh-hero__marca { font-size: min(10.5vw, 9rem); margin-top: -.4rem; }
-.melh.melh .melh-hero--solo .melh-hero__curso { font-size: clamp(2.4rem, 4.8vw, 4.4rem); margin-top: .4rem; }
-.melh.melh .melh-hero--solo .melh-hero__lema { font-size: 1.8rem; max-width: none; }
+.melh.melh .melh-hero--solo .melh-hero__titulo { font-size: min(6.4vw, 5.4rem); max-width: 18ch; }
 .melh.melh .melh-hero--solo .melh-franja { justify-content: center; gap: 0; }
 .melh.melh .melh-hero--solo .melh-franja__titulo { flex: 0 1 auto; padding-right: 2.5rem; }
 .melh.melh .melh-hero--solo .melh-franja__lista { flex: 0 1 auto; padding-left: 2.5rem; }
@@ -337,18 +318,12 @@
   <div class="melh-hero__bg" aria-hidden="true"></div>
   <div class="melh-hero__top">
     <svg class="melh-hero__martillo" aria-hidden="true"><use href="#melh-martillo"/></svg>
-    <img class="melh-hero__logo" src="https://bu-cdn.tiendup.com/business/91976/themes/lite/assets/img/o_1k44g6io712dr1dgbd4fktc94t29.png" alt="Melamínico" width="367" height="74">
   </div>
   <div class="melh-hero__body melh-reveal">
-    <p class="melh-hero__firma"><span>NICOLAS</span> SOTO</p>
-    <h2 class="melh-hero__marca">MELAMINICO</h2>
-    <p class="melh-hero__curso">CURSO 100% ONLINE</p>
-    <p class="melh-hero__lema">
-      LA FORMA MÁS COMODA PARA APRENDER
-      <em>CARPINTERÍA DESDE TU CASA.</em>
-    </p>
-    <p class="melh-hero__sub">CREA TU MUEBLE DESDE CERO</p>
-    <a class="melh-btn-pill" href="/c">¡QUIERO EMPEZAR YA!</a>
+    <h2 class="melh-hero__titulo">FABRICÁ TUS PROPIOS MUEBLES DE <span>MELAMINA</span> DESDE CERO</h2>
+    <p class="melh-hero__curso"><span>SIN HERRAMIENTAS COSTOSAS ·</span> <span>CURSO 100% ONLINE</span></p>
+    <p class="melh-hero__lema">Con Nicolás Soto, de Muebles SH, + 100 planos listos para cortar. Aprendés el método paso a paso y después hacés el mueble que quieras: racks, escritorios, bibliotecas, cajoneras, mesas de luz.</p>
+    <a class="melh-btn-pill" href="#melc-root">QUIERO APRENDER AHORA</a>
         <div class="melh-cel" role="img" aria-label="Clases grabadas en video, para ver desde tu casa">
       <img class="melh-cel__foto" src="https://bu-cdn.tiendup.com/business/91976/themes/lite/assets/img/o_1k44h36q3eaiofu1mu415id1quo54.jpg" alt="" loading="lazy">
       <span class="melh-cel__muesca" aria-hidden="true"></span>
@@ -362,6 +337,7 @@
     <ul class="melh-franja__lista">
       <li><svg aria-hidden="true"><use href="#melh-asterisco"/></svg>Querés crear un mueble único y de calidad a un muy bajo costo</li>
       <li><svg aria-hidden="true"><use href="#melh-asterisco"/></svg>Querés fabricar un mueble para venderlo y generar ingresos</li>
+      <li><svg aria-hidden="true"><use href="#melh-asterisco"/></svg>Querés arrancar desde cero con la melamina</li>
     </ul>
   </div>
 </header>

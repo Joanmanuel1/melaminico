@@ -1,4 +1,5 @@
 import json, re, shutil, sys
+from urllib.parse import quote
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -123,6 +124,30 @@ def build(local):
     elif not video_ok:
         warnings.append("sin video: el bloque 04 usa solo el poster (completar armado_youtube en config.json)")
 
+    DEMO_DATOS = {"fecha_lanzamiento": "15 de diciembre", "garantia_dias": "7", "acceso": "Acceso de por vida.", "whatsapp": "5491100000000"}
+
+    def dato(key, name):
+        v = str(cfg.get(key, "")).strip()
+        if v:
+            return v
+        if local:
+            return DEMO_DATOS.get(key, f"[{key}]")
+        errors.append(f"{name}: falta '{key}' en config.json")
+        return ""
+
+    def wa_link(name):
+        num = re.sub(r"\D", "", dato("whatsapp", name))
+        return f"https://wa.me/{num}?text=" + quote(cfg.get("whatsapp_mensaje", ""))
+
+    planos = [urls.get(f"plano-{i}", "") for i in range(1, 9)]
+    planos = [u for u in planos if u]
+    if not planos:
+        warnings.append("sin fotos de planos: la grilla de 'Qué vas a poder fabricar' no se muestra (completar plano-1..8 en urls.json)")
+    planos_html = ""
+    if planos:
+        planos_html = '<ul class="fabricar__fotos">' + "".join(
+            f'<li><img src="{u}" alt="Mueble de melamina hecho con uno de los planos" loading="lazy"></li>' for u in planos) + "</ul>"
+
     out_dir = ROOT / ("dist-local" if local else "dist")
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -130,6 +155,7 @@ def build(local):
 
     results = {}
     for name, p, shared, js_parts in SECTIONS:
+        n_err = len(errors)
         if name == "06-footer":
             links = []
             if cfg.get("instagram"):
@@ -175,6 +201,8 @@ def build(local):
             else:
                 media = poster
             html = html.replace("[[armado-media]]", media.replace("__P__-", ""))
+        if name == "02-aprender":
+            html = html.replace("[[planos]]", planos_html)
         if name == "06-footer":
             html = html.replace("[[footer-links]]", footer_links).replace("[[cinta]]", cinta)
         html = prefix_html_classes(html, p)
@@ -192,6 +220,9 @@ def build(local):
         block = re.sub(r"\[\[img:([\w-]+)\]\]", lambda m: img(m.group(1)), block)
         block = block.replace("[[video]]", urls.get("armado-video", "") if not local else "../landing-demo/assets/video/armado.mp4")
         block = re.sub(r"\[\[link:(\w+)\]\]", lambda m: cfg[m.group(1)], block)
+        block = re.sub(r"\[\[cfg:(\w+)\]\]", lambda m: dato(m.group(1), name), block)
+        if "[[wa]]" in block:
+            block = block.replace("[[wa]]", wa_link(name))
 
         if "/*" in block or "<!--" in block or re.search(r"^\s*//", block, re.M):
             errors.append(f"{name}: tiene comentarios, Tiendup no los admite")
@@ -199,6 +230,9 @@ def build(local):
         if left:
             errors.append(f"{name}: tokens sin resolver {left}")
 
+        if len(errors) > n_err and not local:
+            errors.append(f"{name}: NO se generó, falta completar lo de arriba")
+            continue
         (out_dir / f"{name}.html").write_text(block, encoding="utf-8")
         results[name] = len(block)
 
@@ -227,9 +261,6 @@ def build(local):
                 + '<script>var s=location.hash.slice(1)||"muted";document.querySelectorAll(".custom-code-container").forEach(function(c){var e=c.closest(".page-section");e.className=e.className.replace(/uk-section-\\w+/,"uk-section-"+s);});</script></body></html>')
         (ROOT / ("preview.html" if local else "preview-final.html")).write_text(page, encoding="utf-8")
 
-    if errors and not local:
-        shutil.rmtree(out_dir)
-        results = {}
 
     for n, size in results.items():
         print(f"  {n}.html  {size/1024:.1f} KB")

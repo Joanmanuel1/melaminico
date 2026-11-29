@@ -85,8 +85,8 @@
 .melp.melp .melp-chip svg { flex: none; width: clamp(24px, 6.5vw, 40px); height: clamp(24px, 6.5vw, 40px); color: var(--melp-naranja); }
 .melp.melp .melp-chip--navy { background: var(--melp-navy); color: var(--melp-blanco); justify-content: flex-end; text-align: right; }
 .melp.melp .melp-chip--blanco { background: var(--melp-blanco); color: var(--melp-naranja); }
-.melp.melp .melp-chip--navy:has(svg:first-child) { justify-content: flex-start; text-align: left; }
-.melp.melp .melp-chip--blanco:has(span:first-child) { justify-content: flex-end; text-align: right; }
+.melp.melp .melp-chip--navy.melp-chip--izq { justify-content: flex-start; text-align: left; }
+.melp.melp .melp-chip--blanco.melp-chip--der { justify-content: flex-end; text-align: right; }
 @media (min-width: 960px) {
 .melp.melp .melp-chip { font-size: 1rem; min-height: 96px; }
 .melp.melp .melp-chip:nth-child(even) { padding-right: calc(var(--melp-gutter) * .5); }
@@ -133,6 +133,7 @@
 .melp.melp .melp-taller__foto figcaption small { font-family: var(--melp-f-texto); font-size: max(.875rem, .32em); letter-spacing: .06em; text-transform: uppercase; }
 .melp.melp .melp-taller__ig { padding: 1.5rem 1.2rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1rem; }
 .melp.melp .melp-taller__ig img { width: min(72%, 220px); height: auto; border: 3px solid #000; border-radius: 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+.melp.melp .melp-taller__ig p small { display: block; margin-top: .35rem; font-family: var(--melp-f-texto); font-size: .875rem; color: var(--melp-crema); }
 .melp.melp .melp-taller__ig p { align-self: flex-end; text-align: right; font-family: var(--melp-f-titulo); font-size: clamp(.875rem, 2.8vw, .95rem); line-height: 1.15; }
 @media (min-width: 960px) {
 .melp.melp .melp-primer-paso { display: grid; grid-template-columns: 1.1fr .9fr; grid-template-rows: auto 1fr; }
@@ -164,7 +165,7 @@
 <section class="melp-primer-paso" aria-labelledby="melp-titulo">
 
   <figure class="melp-foto melp-foto--paso melp-reveal">
-    <img src="../landing-demo/assets/img/foto-3859.jpg" alt="Nicolas Soto apoyado en un mueble de melamina terminado" loading="lazy">
+    <img src="../landing-demo/assets/img/foto-3859.jpg" alt="Nicolás Soto apoyado en un mueble de melamina terminado" loading="lazy">
     <figcaption>
       <h2 id="melp-titulo">TU PRIMER PASO PARA CONSTRUIR JUNTOS</h2>
     </figcaption>
@@ -172,19 +173,19 @@
 
   <ul class="melp-chips melp-reveal">
     <li class="melp-chip melp-chip--navy"><span>Clases grabadas</span><svg aria-hidden="true"><use href="#melp-asterisco"/></svg></li>
-    <li class="melp-chip melp-chip--blanco"><svg aria-hidden="true"><use href="#melp-asterisco"/></svg><span>Asesorías personalizadas</span></li>
-    <li class="melp-chip melp-chip--blanco"><span>Módulos teóricos</span><svg aria-hidden="true"><use href="#melp-asterisco"/></svg></li>
-    <li class="melp-chip melp-chip--navy"><svg aria-hidden="true"><use href="#melp-asterisco"/></svg><span>Programas de diseño 2D 3D</span></li>
+    <li class="melp-chip melp-chip--blanco"><svg aria-hidden="true"><use href="#melp-asterisco"/></svg><span>100 planos de regalo</span></li>
+    <li class="melp-chip melp-chip--blanco melp-chip--der"><span>Módulos teóricos</span><svg aria-hidden="true"><use href="#melp-asterisco"/></svg></li>
+    <li class="melp-chip melp-chip--navy melp-chip--izq"><svg aria-hidden="true"><use href="#melp-asterisco"/></svg><span>Programas de diseño 2D 3D</span></li>
   </ul>
 
   <div class="melp-taller melp-reveal">
     <figure class="melp-taller__foto">
-      <img src="../landing-demo/assets/img/foto-2531.jpg" alt="Nicolas Soto con casco, lentes y barbijo en el taller" loading="lazy">
+      <img src="../landing-demo/assets/img/foto-2531.jpg" alt="Nicolás Soto con casco, lentes y barbijo en el taller" loading="lazy">
       <figcaption>MELAMINICO<small>Taller online</small></figcaption>
     </figure>
     <div class="melp-taller__ig">
       <img src="../landing-demo/assets/img/instagram.png" alt="Perfil de Instagram de Muebles SH" loading="lazy" width="296" height="640">
-      <p>NICOLAS SOTO<br>REF- MUEBLES SH</p>
+      <p>NICOLÁS SOTO – MUEBLES SH<small>Fabricamos y vendemos muebles.</small></p>
     </div>
   </div>
 

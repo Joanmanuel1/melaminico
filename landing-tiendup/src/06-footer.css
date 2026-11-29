@@ -66,7 +66,25 @@
   padding: 0 .25em;
   white-space: nowrap;
 }
-.pie .btn-pill { margin-top: .5rem; }
+.pie__fecha { font-size: clamp(1rem, 4vw, 1.2rem); color: var(--naranja-claro); }
+.pie .btn-pill { margin-top: .25rem; }
+.wa {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 990;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+  transition: transform .2s ease;
+}
+a.wa:hover { color: #fff; transform: scale(1.08); }
+.wa svg { width: 32px; height: 32px; }
 .pie__iconos { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin-top: .5rem; }
 .pie__iconos a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; transition: transform .2s ease; }
 .pie__iconos a:hover { transform: translateY(-3px) scale(1.06); }
@@ -78,6 +96,7 @@
   .pie__pista { animation: none; }
   .pie__cinta { transform: none; }
   .pie__iconos a { transition: none; }
+  .wa { transition: none; }
 }
 
 @media (min-width: 960px) {

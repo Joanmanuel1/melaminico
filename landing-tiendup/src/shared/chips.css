@@ -13,8 +13,8 @@
 .chip svg { flex: none; width: clamp(24px, 6.5vw, 40px); height: clamp(24px, 6.5vw, 40px); color: var(--naranja); }
 .chip--navy { background: var(--navy); color: var(--blanco); justify-content: flex-end; text-align: right; }
 .chip--blanco { background: var(--blanco); color: var(--naranja); }
-.chip--navy:has(svg:first-child) { justify-content: flex-start; text-align: left; }
-.chip--blanco:has(span:first-child) { justify-content: flex-end; text-align: right; }
+.chip--navy.chip--izq { justify-content: flex-start; text-align: left; }
+.chip--blanco.chip--der { justify-content: flex-end; text-align: right; }
 
 @media (min-width: 960px) {
   .chip { font-size: 1rem; min-height: 96px; }

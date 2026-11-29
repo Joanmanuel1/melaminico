@@ -10,11 +10,15 @@ Publicado en https://melaminico.tiendup.com/ en 6 bloques (01 hero, 02 aprender,
 - **Bloque 02:** incluye al final la sección "¿Necesito tener herramientas industriales o tener experiencia previa?".
 - **Dominio:** `melaminico.com` comprado en DonWeb, con los servidores de nombres ya delegados a Tiendup; falta que propague (hasta 72 h) y revisar HTTPS y la redirección desde `melaminico.tiendup.com`. Los enlaces de la landing son relativos, no hay que cambiar nada.
 
+## Cambios del 2026-11-28 (pedido del cliente)
+
+Hero con textos nuevos, sección «Qué vas a poder fabricar» al principio del bloque 02, chips nuevos, planes renombrados con bloque de lanzamiento, garantía y preguntas frecuentes en el bloque 05, botón de WhatsApp en el 06. Faltan del cliente: `fecha_lanzamiento`, `garantia_dias`, `acceso`, `whatsapp` (config.json) y las fotos `plano-1..8` (urls.json). En el panel de Tiendup: menú «Planes y precios», barra de anuncios naranja y nombres de los productos.
+
 ## Pasos
 
 1. **Subir las imágenes.** Los archivos de `subir/` van en orden. Para cada uno: en el editor de Tiendup agregar una sección temporal "Imágenes", subir el archivo, guardar, abrir la página pública, clic derecho sobre la imagen → "Copiar dirección de imagen", y pegar la URL en `urls.json` bajo el nombre correspondiente (01-logo → `logo`, 03-dormitorio → `dormitorio`, 04-boceto → `boceto`, 05-paso → `paso`, 06-taller → `taller`, 07-instagram → `instagram`, 09-armado-poster → `armado-poster`). Después borrar la sección temporal.
 2. **Video.** Subir `../youtube/armado-sin-audio.mp4` (el mismo video sin pista de audio; con el audio original YouTube reclama la canción "Inside of My Eyelids") a YouTube (no listado o público, con inserción permitida) y pegar el link en `armado_youtube` de `config.json`. El bloque 04 lo incrusta como fondo mudo en bucle, con el poster debajo mientras carga. Sin link, queda solo el poster. (También se puede usar `armado-video` en `urls.json` si Tiendup acepta MP4.)
-3. **Contacto.** El footer lleva el mail y el Instagram de `config.json` (`mail`, `instagram`); el cliente decidió no incluir WhatsApp. Sin ninguno de los dos el bloque 06 no se genera.
+3. **Contacto.** El footer lleva el mail y el Instagram de `config.json` (`mail`, `instagram`); el botón flotante de WhatsApp sale de `whatsapp` en `config.json`. Sin ninguno de los dos el bloque 06 no se genera.
 4. **Generar:** `python3 build.py`. Crea `dist/` con un archivo por bloque. Falla y lista lo que falte si hay una URL vacía.
 5. **Pegar** cada archivo de `dist/` en su propio bloque "Código HTML", en este orden: 01, 02, 03, 04, 05, 06 (en el bloque 01, el texto "Este curso es para vos si:" va en una banda translúcida al pie del hero; la pregunta "¿Necesito tener herramientas industriales o tener experiencia previa?" con su respuesta es una sección aparte, al final del bloque 02, antes de "Tu primer paso"). La sección nativa de Tiendup "¡Mira nuestros cursos!" se eliminó de la página: el diseño no lista cursos y las dos tarjetas de 05 ya llevan a cada producto.
 
