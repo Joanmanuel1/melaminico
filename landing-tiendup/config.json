@@ -7,9 +7,13 @@
   "instagram": "https://www.instagram.com/_melaminico/",
   "hero_visual": "celular",
   "planes": "#melc-root",
-  "fecha_lanzamiento": "",
-  "garantia_dias": "",
-  "acceso": "",
-  "whatsapp": "",
-  "whatsapp_mensaje": "Hola Nico, tengo una pregunta sobre el curso"
+  "fecha_lanzamiento": "31 de diciembre",
+  "garantia_dias": "7",
+  "acceso": "De por vida.",
+  "whatsapp": "+5491158736893",
+  "whatsapp_mensaje": "Hola Nico, tengo una pregunta sobre el curso",
+  "precio_inicial": "$70.000",
+  "precio_inicial_antes": "$119.999",
+  "precio_completo": "$130.000",
+  "precio_completo_antes": "$199.999"
 }

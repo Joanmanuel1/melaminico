@@ -14,6 +14,8 @@ Publicado en https://melaminico.tiendup.com/ en 6 bloques (01 hero, 02 aprender,
 
 Hero con textos nuevos, sección «Qué vas a poder fabricar» al principio del bloque 02, chips nuevos, planes renombrados con bloque de lanzamiento, garantía y preguntas frecuentes en el bloque 05, botón de WhatsApp en el 06. Faltan del cliente: `fecha_lanzamiento`, `garantia_dias`, `acceso`, `whatsapp` (config.json) y las fotos `plano-1..8` (urls.json). En el panel de Tiendup: menú «Planes y precios», barra de anuncios naranja y nombres de los productos.
 
+**Precios:** van a mano en `config.json` (`precio_inicial`, `precio_completo` y sus `_antes`, que se muestran tachados; vacío = sin tachado). El HTML no puede leer los precios de Tiendup: si cambian en el panel, actualizar acá, regenerar y repegar solo el bloque 05.
+
 ## Pasos
 
 1. **Subir las imágenes.** Los archivos de `subir/` van en orden. Para cada uno: en el editor de Tiendup agregar una sección temporal "Imágenes", subir el archivo, guardar, abrir la página pública, clic derecho sobre la imagen → "Copiar dirección de imagen", y pegar la URL en `urls.json` bajo el nombre correspondiente (01-logo → `logo`, 03-dormitorio → `dormitorio`, 04-boceto → `boceto`, 05-paso → `paso`, 06-taller → `taller`, 07-instagram → `instagram`, 09-armado-poster → `armado-poster`). Después borrar la sección temporal.

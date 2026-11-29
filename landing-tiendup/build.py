@@ -14,7 +14,7 @@ SECTIONS = [
     ("03-primer-paso", "melp", ["base", "foto", "chips"], ["reveal"]),
     ("04-armado", "melv", ["base", "btn"], ["reveal", "04-armado"]),
     ("05-cursos", "melc", ["base"], ["reveal"]),
-    ("06-footer", "melf", ["base", "btn"], ["reveal"]),
+    ("06-footer", "melf", ["base", "btn"], ["reveal", "06-footer"]),
 ]
 
 ASSETS = {
@@ -124,7 +124,10 @@ def build(local):
     elif not video_ok:
         warnings.append("sin video: el bloque 04 usa solo el poster (completar armado_youtube en config.json)")
 
-    DEMO_DATOS = {"fecha_lanzamiento": "15 de diciembre", "garantia_dias": "7", "acceso": "Acceso de por vida.", "whatsapp": "5491100000000"}
+    DEMO_DATOS = {"fecha_lanzamiento": "15 de diciembre", "fecha_lanzamiento_mayus": "15 DE DICIEMBRE", "garantia_dias": "7", "acceso": "Acceso de por vida.", "whatsapp": "5491100000000"}
+
+    if cfg.get("fecha_lanzamiento"):
+        cfg["fecha_lanzamiento_mayus"] = cfg["fecha_lanzamiento"].upper()
 
     def dato(key, name):
         v = str(cfg.get(key, "")).strip()
@@ -221,6 +224,13 @@ def build(local):
         block = block.replace("[[video]]", urls.get("armado-video", "") if not local else "../landing-demo/assets/video/armado.mp4")
         block = re.sub(r"\[\[link:(\w+)\]\]", lambda m: cfg[m.group(1)], block)
         block = re.sub(r"\[\[cfg:(\w+)\]\]", lambda m: dato(m.group(1), name), block)
+        for plan in ("inicial", "completo"):
+            tok = f"[[precio:{plan}]]"
+            if tok in block:
+                antes = str(cfg.get(f"precio_{plan}_antes", "")).strip()
+                ahora = dato(f"precio_{plan}", name)
+                html_p = (f'<s aria-label="Antes {antes}">{antes}</s>' if antes else "") + f"<strong>{ahora}</strong>"
+                block = block.replace(tok, f'<p class="{p}-curso__precio">{html_p}</p>')
         if "[[wa]]" in block:
             block = block.replace("[[wa]]", wa_link(name))
 

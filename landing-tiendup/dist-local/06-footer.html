@@ -165,7 +165,7 @@
 }
 .melf.melf .melf-pie__fecha { font-size: clamp(1rem, 4vw, 1.2rem); color: var(--melf-naranja-claro); }
 .melf.melf .melf-pie .melf-btn-pill { margin-top: .25rem; }
-.melf.melf .melf-wa {
+.melf-wa {
   position: fixed;
   right: max(16px, env(safe-area-inset-right));
   bottom: max(16px, env(safe-area-inset-bottom));
@@ -177,12 +177,18 @@
   border-radius: 50%;
   background: #25d366;
   color: #fff;
+  text-decoration: none;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
   transition: transform .2s ease;
 }
-.melf.melf a.melf-wa:hover { color: #fff; transform: scale(1.08); }
-.melf.melf .melf-wa svg { width: 32px; height: 32px; }
-.melf.melf .melf-pie__iconos { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin-top: .5rem; }
+.melf-wa:hover,
+.melf-wa:focus { color: #fff; text-decoration: none; transform: scale(1.08); }
+.melf-wa svg { display: block; width: 32px; height: 32px; }
+@media (max-width: 959px) {
+.melf-wa { bottom: calc(84px + env(safe-area-inset-bottom)); width: 54px; height: 54px; }
+}
+.melf.melf }
+.melf-pie__iconos { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin-top: .5rem; }
 .melf.melf .melf-pie__iconos a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; transition: transform .2s ease; }
 .melf.melf .melf-pie__iconos a:hover { transform: translateY(-3px) scale(1.06); }
 .melf.melf .melf-pie__iconos svg { width: 48px; height: 48px; }
@@ -192,7 +198,7 @@
 .melf.melf .melf-pie__pista { animation: none; }
 .melf.melf .melf-pie__cinta { transform: none; }
 .melf.melf .melf-pie__iconos a { transition: none; }
-.melf.melf .melf-wa { transition: none; }
+.melf-wa { transition: none; }
 }
 @media (min-width: 960px) {
 .melf.melf .melf-pie__cinta { padding: 1rem 0; }
@@ -242,14 +248,14 @@
     <p class="melf-pie__firma"><span>NICOLÁS</span> SOTO</p>
     <p class="melf-pie__marca">MELAMINICO</p>
     <p class="melf-pie__frase">NO HAY NADA MÁS LINDO QUE UN MUEBLE <em>HECHO POR VOS</em> EN TU HOGAR.</p>
-    <p class="melf-pie__fecha">Precio de lanzamiento hasta el 15 de diciembre.</p>
+    <p class="melf-pie__fecha">Precio de lanzamiento hasta el 31 de diciembre.</p>
     <a class="melf-btn-pill" href="#melc-root">QUIERO APRENDER AHORA</a>
     <div class="melf-pie__iconos">
       <a class="melf-pie__instagram" href="https://www.instagram.com/_melaminico/" target="_blank" rel="noopener" aria-label="Instagram de Melamínico"><svg aria-hidden="true"><use href="#melf-instagram"/></svg></a>
       <a class="melf-pie__mail" href="mailto:adn.melaminico@gmail.com" aria-label="Escribinos por mail"><svg aria-hidden="true"><use href="#melf-mail"/></svg></a>
     </div>
   </div>
-  <a class="melf-wa" href="https://wa.me/5491100000000?text=Hola%20Nico%2C%20tengo%20una%20pregunta%20sobre%20el%20curso" target="_blank" rel="noopener" aria-label="Escribile a Nico por WhatsApp"><svg aria-hidden="true"><use href="#melf-whatsapp"/></svg></a>
+  <a class="melf-wa" href="https://wa.me/5491158736893?text=Hola%20Nico%2C%20tengo%20una%20pregunta%20sobre%20el%20curso" target="_blank" rel="noopener" aria-label="Escribile a Nico por WhatsApp"><svg aria-hidden="true"><use href="#melf-whatsapp"/></svg></a>
 </footer>
 
 </div>
@@ -305,6 +311,19 @@
   setTimeout(function () {
     els.forEach(function (el) { el.classList.add("melf-is-visible"); });
   }, 4000);
+  } catch (e) {}
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  try {
+  var root = document.getElementById("melf-root");
+  if (!root || root.dataset.waInit) return;
+  root.dataset.waInit = "1";
+  var wa = root.querySelector(".melf-wa");
+  if (wa && document.body) document.body.appendChild(wa);
   } catch (e) {}
 })();
 </script>

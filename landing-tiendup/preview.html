@@ -97,6 +97,19 @@
   transition: opacity .7s cubic-bezier(.16, 1, .3, 1), transform .7s cubic-bezier(.16, 1, .3, 1);
 }
 .melh.melh-js .melh-reveal.melh-is-visible { opacity: 1; transform: none; }
+.melh.melh .melh-lanza {
+  position: relative;
+  z-index: 2;
+  background: var(--melh-naranja);
+  color: var(--melh-navy);
+  padding: .7rem var(--melh-pad);
+  text-align: center;
+  font-family: var(--melh-f-titulo);
+  font-size: clamp(.875rem, 3.4vw, 1.05rem);
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
+.melh.melh .melh-lanza span { white-space: nowrap; }
 .melh.melh .melh-hero {
   position: relative;
   min-height: clamp(560px, 74svh, 700px);
@@ -313,6 +326,8 @@
     </g>
   </symbol>
 </svg>
+
+<p class="melh-lanza">PRECIO ESPECIAL DE LANZAMIENTO <span>HASTA EL 31 DE DICIEMBRE</span></p>
 
 <header class="melh-hero">
   <div class="melh-hero__bg" aria-hidden="true"></div>
@@ -915,7 +930,7 @@
 .melp.melp .melp-primer-paso .melp-foto--paso { grid-row: 1 / 3; aspect-ratio: auto; min-height: 0; }
 .melp.melp .melp-primer-paso .melp-foto--paso img { object-position: 60% 40%; }
 .melp.melp .melp-primer-paso .melp-chips { grid-column: 2; }
-.melp.melp .melp-primer-paso .melp-taller { grid-column: 2; height: 440px; }
+.melp.melp .melp-primer-paso .melp-taller { grid-column: 2; min-height: 440px; }
 .melp.melp .melp-foto--paso figcaption { padding-left: var(--melp-gutter); }
 .melp.melp .melp-taller__foto img { position: absolute; inset: 0 0 0 clamp(48px, 9vw, 56px); width: calc(100% - clamp(48px, 9vw, 56px)); height: 100%; }
 .melp.melp .melp-taller__foto figcaption { font-size: 1.7rem; }
@@ -1374,6 +1389,9 @@
 .melc.melc .melc-curso h3 { font-family: var(--melc-f-titulo); font-weight: 400; font-size: clamp(1rem, 4.4vw, 1.9rem); letter-spacing: -.02em; text-align: center; }
 .melc.melc .melc-curso--completo h3 { color: var(--melc-naranja); }
 .melc.melc .melc-curso h3 span { display: block; }
+.melc.melc .melc-curso__precio { display: flex; flex-direction: column; align-items: center; gap: .15rem; margin-top: -.5rem; line-height: 1; }
+.melc.melc .melc-curso__precio s { font-size: clamp(.95rem, 3.8vw, 1.15rem); opacity: .65; }
+.melc.melc .melc-curso__precio strong { font-family: var(--melc-f-titulo); font-weight: 400; font-size: clamp(1.7rem, 7.5vw, 2.8rem); letter-spacing: -.03em; color: var(--melc-naranja); }
 .melc.melc .melc-curso ul {
   align-self: center;
   width: fit-content;
@@ -1483,12 +1501,13 @@
 
 <div class="melc-lanzamiento melc-reveal">
   <p class="melc-lanzamiento__titulo">PRECIO ESPECIAL DE LANZAMIENTO</p>
-  <p class="melc-lanzamiento__fecha">Hasta el 15 de diciembre.</p>
+  <p class="melc-lanzamiento__fecha">Hasta el 31 de diciembre.</p>
 </div>
 
 <section class="melc-cursos" aria-label="Planes del curso">
   <article class="melc-curso melc-curso--inicial melc-reveal">
     <h3>CURSO ONLINE</h3>
+    <p class="melc-curso__precio"><s aria-label="Antes $119.999">$119.999</s><strong>$70.000</strong></p>
     <ul>
       <li><svg aria-hidden="true"><use href="#melc-asterisco"/></svg>CLASES GRABADAS</li>
       <li><svg aria-hidden="true"><use href="#melc-asterisco"/></svg>MÓDULOS</li>
@@ -1503,6 +1522,7 @@
   </article>
   <article class="melc-curso melc-curso--completo melc-reveal">
     <h3>CURSO ONLINE <span>+ ASESORÍA</span></h3>
+    <p class="melc-curso__precio"><s aria-label="Antes $199.999">$199.999</s><strong>$130.000</strong></p>
     <ul>
       <li><svg aria-hidden="true"><use href="#melc-asterisco"/></svg>CLASES GRABADAS</li>
       <li><svg aria-hidden="true"><use href="#melc-asterisco"/></svg>MÓDULOS</li>
@@ -1547,7 +1567,7 @@
     </details>
     <details class="melc-faq__item">
       <summary>¿Por cuánto tiempo tengo acceso?<svg aria-hidden="true"><use href="#melc-asterisco"/></svg></summary>
-      <p>Acceso de por vida.</p>
+      <p>De por vida.</p>
     </details>
     <details class="melc-faq__item">
       <summary>¿Es un pago mensual?<svg aria-hidden="true"><use href="#melc-asterisco"/></svg></summary>
@@ -1563,7 +1583,7 @@
     </details>
     <details class="melc-faq__item">
       <summary>Tengo otra duda.<svg aria-hidden="true"><use href="#melc-asterisco"/></svg></summary>
-      <p>Escribile a Nico por <a href="https://wa.me/5491100000000?text=Hola%20Nico%2C%20tengo%20una%20pregunta%20sobre%20el%20curso" target="_blank" rel="noopener">WhatsApp</a>.</p>
+      <p>Escribile a Nico por <a href="https://wa.me/5491158736893?text=Hola%20Nico%2C%20tengo%20una%20pregunta%20sobre%20el%20curso" target="_blank" rel="noopener">WhatsApp</a>.</p>
     </details>
   </div>
 </section>
@@ -1792,7 +1812,7 @@
 }
 .melf.melf .melf-pie__fecha { font-size: clamp(1rem, 4vw, 1.2rem); color: var(--melf-naranja-claro); }
 .melf.melf .melf-pie .melf-btn-pill { margin-top: .25rem; }
-.melf.melf .melf-wa {
+.melf-wa {
   position: fixed;
   right: max(16px, env(safe-area-inset-right));
   bottom: max(16px, env(safe-area-inset-bottom));
@@ -1804,12 +1824,18 @@
   border-radius: 50%;
   background: #25d366;
   color: #fff;
+  text-decoration: none;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
   transition: transform .2s ease;
 }
-.melf.melf a.melf-wa:hover { color: #fff; transform: scale(1.08); }
-.melf.melf .melf-wa svg { width: 32px; height: 32px; }
-.melf.melf .melf-pie__iconos { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin-top: .5rem; }
+.melf-wa:hover,
+.melf-wa:focus { color: #fff; text-decoration: none; transform: scale(1.08); }
+.melf-wa svg { display: block; width: 32px; height: 32px; }
+@media (max-width: 959px) {
+.melf-wa { bottom: calc(84px + env(safe-area-inset-bottom)); width: 54px; height: 54px; }
+}
+.melf.melf }
+.melf-pie__iconos { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin-top: .5rem; }
 .melf.melf .melf-pie__iconos a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; transition: transform .2s ease; }
 .melf.melf .melf-pie__iconos a:hover { transform: translateY(-3px) scale(1.06); }
 .melf.melf .melf-pie__iconos svg { width: 48px; height: 48px; }
@@ -1819,7 +1845,7 @@
 .melf.melf .melf-pie__pista { animation: none; }
 .melf.melf .melf-pie__cinta { transform: none; }
 .melf.melf .melf-pie__iconos a { transition: none; }
-.melf.melf .melf-wa { transition: none; }
+.melf-wa { transition: none; }
 }
 @media (min-width: 960px) {
 .melf.melf .melf-pie__cinta { padding: 1rem 0; }
@@ -1869,14 +1895,14 @@
     <p class="melf-pie__firma"><span>NICOLÁS</span> SOTO</p>
     <p class="melf-pie__marca">MELAMINICO</p>
     <p class="melf-pie__frase">NO HAY NADA MÁS LINDO QUE UN MUEBLE <em>HECHO POR VOS</em> EN TU HOGAR.</p>
-    <p class="melf-pie__fecha">Precio de lanzamiento hasta el 15 de diciembre.</p>
+    <p class="melf-pie__fecha">Precio de lanzamiento hasta el 31 de diciembre.</p>
     <a class="melf-btn-pill" href="#melc-root">QUIERO APRENDER AHORA</a>
     <div class="melf-pie__iconos">
       <a class="melf-pie__instagram" href="https://www.instagram.com/_melaminico/" target="_blank" rel="noopener" aria-label="Instagram de Melamínico"><svg aria-hidden="true"><use href="#melf-instagram"/></svg></a>
       <a class="melf-pie__mail" href="mailto:adn.melaminico@gmail.com" aria-label="Escribinos por mail"><svg aria-hidden="true"><use href="#melf-mail"/></svg></a>
     </div>
   </div>
-  <a class="melf-wa" href="https://wa.me/5491100000000?text=Hola%20Nico%2C%20tengo%20una%20pregunta%20sobre%20el%20curso" target="_blank" rel="noopener" aria-label="Escribile a Nico por WhatsApp"><svg aria-hidden="true"><use href="#melf-whatsapp"/></svg></a>
+  <a class="melf-wa" href="https://wa.me/5491158736893?text=Hola%20Nico%2C%20tengo%20una%20pregunta%20sobre%20el%20curso" target="_blank" rel="noopener" aria-label="Escribile a Nico por WhatsApp"><svg aria-hidden="true"><use href="#melf-whatsapp"/></svg></a>
 </footer>
 
 </div>
@@ -1932,6 +1958,19 @@
   setTimeout(function () {
     els.forEach(function (el) { el.classList.add("melf-is-visible"); });
   }, 4000);
+  } catch (e) {}
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  try {
+  var root = document.getElementById("melf-root");
+  if (!root || root.dataset.waInit) return;
+  root.dataset.waInit = "1";
+  var wa = root.querySelector(".melf-wa");
+  if (wa && document.body) document.body.appendChild(wa);
   } catch (e) {}
 })();
 </script>

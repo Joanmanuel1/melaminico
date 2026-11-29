@@ -1,3 +1,16 @@
+.lanza {
+  position: relative;
+  z-index: 2;
+  background: var(--naranja);
+  color: var(--navy);
+  padding: .7rem var(--pad);
+  text-align: center;
+  font-family: var(--f-titulo);
+  font-size: clamp(.875rem, 3.4vw, 1.05rem);
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
+.lanza span { white-space: nowrap; }
 .hero {
   position: relative;
   min-height: clamp(560px, 74svh, 700px);
